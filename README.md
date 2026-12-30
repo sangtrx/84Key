@@ -1,6 +1,8 @@
 # SangKey
 
-**Ultra-light, Mac-only Vietnamese input for macOS.**
+**A lightweight Vietnamese input method for macOS, built around a headless typing agent.**
+
+SangKey is a personal development fork derived from [84Key](https://github.com/nghialuong/84Key) and [OpenKey](https://github.com/tuyenvm/OpenKey). Original authorship, third-party notices, and GPLv3 obligations are preserved. This is not the official upstream distribution.
 
 SangKey is a native Vietnamese input method designed so the process that handles
 keystrokes 24/7 stays as small as practical:
@@ -16,8 +18,8 @@ keystrokes 24/7 stays as small as practical:
   is a user-session LaunchAgent bundled inside the app and registered with Apple's
   `SMAppService` API.
 - **No embedded auto-updater.** Update checks only open GitHub Releases in the browser.
-- **Universal release** (`arm64` + `x86_64`) for macOS 14+.
-- **Hardened release chain** with exact-main provenance, protected Git refs,
+- **Universal packaging target** (`arm64` + `x86_64`) for macOS 14+.
+- **Release verification workflow** with source revision provenance, protected Git refs,
   ASan/UBSan gates, immutable action pins, Developer ID signing, Team ID checks,
   Apple notarization and Gatekeeper assessment.
 
@@ -89,14 +91,9 @@ not silently re-enable it.
 
 ## Install
 
-Until the planned GitHub repository rename is completed, the live release URL is:
+Check [GitHub Releases](https://github.com/sangtrx/84Key/releases) for downloadable, signed builds. A source tag or a configured release workflow does not by itself mean a distributable DMG has been published.
 
-<https://github.com/sangtrx/84Key/releases>
-
-GitHub keeps redirects when a repository is renamed, so this URL remains a safe
-entry point after the repository becomes `sangtrx/SangKey`.
-
-A release contains:
+When a signed release is available, check for:
 
 - `SangKey-vX.Y.Z.dmg`
 - `SHA256SUMS`
@@ -108,7 +105,7 @@ The DMG itself also contains:
 - `THIRD_PARTY_DATA.txt` with byte-pinned English detector provenance
 - `SOURCE.txt` pointing to the exact corresponding-source commit.
 
-Verify before installation:
+After downloading the release files, verify their integrity and notarization before installation:
 
 ```sh
 shasum -a 256 -c SHA256SUMS
